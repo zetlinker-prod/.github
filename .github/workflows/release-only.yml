@@ -1,0 +1,22 @@
+# main に入るのは release/X.X.X だけ。決まりは zetlinker-lint の policy.md
+name: release-only
+on:
+  # なぜ: pull_request_target は main の版が動くので、PR の側からこの検査を書き換えられない。PR のコードは取り出さない
+  pull_request_target:
+    branches: [main, master]
+    types: [opened, reopened, synchronize, edited]
+permissions: {}
+jobs:
+  release-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [[ "$HEAD_REPOSITORY" == "$GITHUB_REPOSITORY" && "$HEAD_REF" =~ ^release/[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            exit 0
+          fi
+          echo "::error::main に入れられるのは release/X.X.X だけです。PR の宛先を release に変えてください"
+          exit 1
