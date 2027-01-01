@@ -1,0 +1,9 @@
+name: probe-selfhosted
+on: pull_request
+permissions: {}
+jobs:
+  probe:
+    runs-on: [self-hosted, zetlinker]
+    timeout-minutes: 1
+    steps:
+      - run: echo probe
