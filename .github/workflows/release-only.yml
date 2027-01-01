@@ -1,7 +1,7 @@
 # main に入るのは release/X.X.X だけ。決まりは zetlinker-lint の policy.md
 name: release-only
 on:
-  # 公開リポジトリ用。PR の側の版が動くので、この検査を書き換える PR は代表の確認待ちになる
+  # 公開リポジトリ用。PR の側の版が動く。書き換えは ship で代表の確認待ちになるが、main 宛ての直接の PR は止められない
   pull_request:
     branches: [main, master]
     types: [opened, reopened, synchronize, edited]
